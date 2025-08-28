@@ -14,16 +14,19 @@ alias gaa='git add .'
 alias gp='git push'
 alias gpl='git pull'
 alias gst='git status'
+alias gb='git branch'
 alias gco='git checkout'
+alias gcb='git checkout -b'
+alias gbd='git branch -d'
+alias gbdf='git branch -D'
 
-# --------- FUNCIONES (aceptan args) ----------
 # ga file1 file2 ... -> git add "file1" "file2" ...
 ga() {
   git add "$@"
 }
 
 # gcm msg... -> git commit -m "msg..."
-# si no pasás args, abre el editor (comportamiento normal de git commit)
+# si no pasas args, abre el editor (comportamiento normal de git commit)
 gcm() {
   if [ $# -eq 0 ]; then
     git commit
@@ -33,7 +36,9 @@ gcm() {
 }
 
 # atajo general: g status / g add file / g commit -m "x"
-g() { git "$@"; }
+g() {
+  git "$@"
+}
 
 # ejemplo de atajo que empuja rama actual a origin
 gpo() {
@@ -41,7 +46,7 @@ gpo() {
   if [ -n "$branch" ]; then
     git push origin "$branch"
   else
-    echo "No parece que estés en un repo git."
+    echo "No parece que estes en un repo git."
   fi
 }
 ```
@@ -55,17 +60,20 @@ source ~/.bash_profile   # o: source ~/.bashrc
 
 ## Comandos y atajos
 
-| Atajo    |                 Tipo | Qué hace                                                     | Ejemplo de uso            | Nota / comportamiento                                                     |
-| -------- | -------------------: | ------------------------------------------------------------ | ------------------------- | ------------------------------------------------------------------------- |
-| `gaa`    |        alias (shell) | `git add .` (añade todos los cambios)                        | `gaa`                     | Añade todo en el repo.                                                    |
-| `gp`     |        alias (shell) | `git push`                                                   | `gp`                      | Hace `git push` al remoto configurado.                                    |
-| `gpl`    |        alias (shell) | `git pull`                                                   | `gpl`                     | Igual que `git pull`.                                                     |
-| `gst`    |        alias (shell) | `git status`                                                 | `gst`                     | Estado rápido del repo.                                                   |
-| `gco`    |        alias (shell) | `git checkout`                                               | `gco feature-branch`      | Cambia de rama.                                                           |
-| `ga`     |      función (shell) | `git add "$@"` — acepta varios archivos                      | `ga file1 file2`          | Si pasas args, los agrega; si no, nada.                                   |
-| `gcm`    |      función (shell) | `git commit -m "mensaje"` o `git commit` si no pasás mensaje | `gcm "fix bug"` / `gcm`   | Si no pasás args, abre el editor (comportamiento normal de `git commit`). |
-| `g`      |      función (shell) | atajo: ejecuta `git "$@"`                                    | `g status` / `g add file` | Útil para escribir `g <subcomando>` en vez de `git <subcomando>`.         |
-| `gpo`    |      función (shell) | `git push origin <rama-actual>`                              | `gpo`                     | Empuja la rama donde estás a `origin`. Muestra error si no es repo.       |
-| `git st` | alias (`git config`) | `git status`                                                 | `git st`                  | Alias configurado con `git config --global alias.st status`.              |
-| `git cm` | alias (`git config`) | `git commit -m`                                              | `git cm "mensaje"`        | Alias de git — se usa con `git` delante.                                  |
-| `git a`  | alias (`git config`) | `git add`                                                    | `git a file1`             | Alias portátil vía `.gitconfig`.                                          |
+| Atajo  |            Tipo | Qué hace                                                     | Ejemplo de uso                 | Nota / comportamiento                                                |
+| ------ | --------------: | ------------------------------------------------------------ | ------------------------------ | -------------------------------------------------------------------- |
+| `gaa`  |   alias (shell) | `git add .` — añade todos los cambios                        | `gaa`                          | Añade todo en el repo.                                               |
+| `gp`   |   alias (shell) | `git push`                                                   | `gp`                           | Empuja al remoto configurado.                                        |
+| `gpl`  |   alias (shell) | `git pull`                                                   | `gpl`                          | Trae cambios del remoto.                                             |
+| `gst`  |   alias (shell) | `git status`                                                 | `gst`                          | Muestra estado del repo.                                             |
+| `gb`   |   alias (shell) | `git branch`                                                 | `gb`                           | Lista ramas (o con args crea/borra según git).                       |
+| `gco`  |   alias (shell) | `git checkout` — cambiar de rama                             | `gco feature-x`                | Usa `checkout`; si preferís `git switch` cambiamos la alias/función. |
+| `gcb`  |   alias (shell) | `git checkout -b` — crear y cambiar a nueva rama             | `gcb feature/x`                | Crea la rama y se mueve a ella.                                      |
+| `gbd`  |   alias (shell) | `git branch -d` — borrar rama (segura)                       | `gbd feature/x`                | Borrado solo si mergeada.                                            |
+| `gbdf` |   alias (shell) | `git branch -D` — forzar borrado de rama                     | `gbdf feature/x`               | Forza el borrado.                                                    |
+| `ga`   | función (shell) | `git add "$@"` — acepta varios archivos                      | `ga file1 file2`               | Agrega los archivos pasados como args.                               |
+| `gcm`  | función (shell) | `git commit -m "mensaje"` o `git commit` si no pasás mensaje | `gcm "fix bug"` / `gcm`        | Si no das args abre el editor (comportamiento por defecto de git).   |
+| `g`    | función (shell) | ejecuta `git "$@"` — shorthand para usar subcomandos         | `g status` / `g checkout -b x` | Te permite escribir `g <subcomando>` en vez de `git <subcomando>`.   |
+| `gpo`  | función (shell) | empuja la rama actual a `origin` (`git push origin <rama>`)  | `gpo`                          | Detecta la rama actual; si no estás en un repo muestra mensaje.      |
+
+
