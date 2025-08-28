@@ -13,6 +13,7 @@ nano ~/.bashrc
 alias gaa='git add .'
 alias gp='git push'
 alias gpl='git pull'
+alias gm='git merge'
 alias gst='git status'
 alias gb='git branch'
 alias gco='git checkout'
@@ -65,6 +66,7 @@ source ~/.bash_profile   # o: source ~/.bashrc
 | `gaa`  |   alias (shell) | `git add .` — añade todos los cambios                        | `gaa`                          | Añade todo en el repo.                                               |
 | `gp`   |   alias (shell) | `git push`                                                   | `gp`                           | Empuja al remoto configurado.                                        |
 | `gpl`  |   alias (shell) | `git pull`                                                   | `gpl`                          | Trae cambios del remoto.                                             |
+| `gm`   |   alias (shell) | `git merge`                                                  | `gm feature-x`                 | Combina cambios de ramas                                             |
 | `gst`  |   alias (shell) | `git status`                                                 | `gst`                          | Muestra estado del repo.                                             |
 | `gb`   |   alias (shell) | `git branch`                                                 | `gb`                           | Lista ramas (o con args crea/borra según git).                       |
 | `gco`  |   alias (shell) | `git checkout` — cambiar de rama                             | `gco feature-x`                | Usa `checkout`; si preferís `git switch` cambiamos la alias/función. |
