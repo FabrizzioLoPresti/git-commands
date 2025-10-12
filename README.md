@@ -1,7 +1,16 @@
 # Crear archivo en Git Bash
 
+Para Windows:
+
 ```bash
 nano ~/.bashrc
+```
+
+Para MacBook:
+
+```bash
+echo $SHELL
+nano ~/.zshrc
 ```
 
 1. Agregar al final del archivo:
@@ -54,9 +63,17 @@ gpo() {
 
 2. Guardar y recargar (sin reiniciar Git Bash):
 
+Para Windows:
+
 ```bash
 nano ~/.bashrc   # pega lo anterior y guarda (Ctrl+O Enter, Ctrl+X)
 source ~/.bash_profile   # o: source ~/.bashrc
+```
+
+Para MacBook:
+
+```bash
+source ~/.zshrc
 ```
 
 ## Comandos y atajos
